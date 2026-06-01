@@ -6,6 +6,19 @@ package Vista.ExamenFinalP3;
 
 import Vista.ExamenFinalP3.frmCarreras;
 import java.awt.Dimension;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import java.io.File;
+import java.sql.Connection;
+import java.util.HashMap;
+import java.util.Map;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.view.JasperViewer;
 
 /**
  *
@@ -18,6 +31,10 @@ public class MDI_Carreras extends javax.swing.JFrame {
      */
     public MDI_Carreras() {
         initComponents();
+                setLocationRelativeTo(null);
+        this.setExtendedState(MDI_Carreras.MAXIMIZED_BOTH);
+        this.setTitle("");
+        cerrar();
     }
 
     /**
@@ -33,6 +50,9 @@ public class MDI_Carreras extends javax.swing.JFrame {
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
+        jMenu2 = new javax.swing.JMenu();
+        jMenuItem2 = new javax.swing.JMenuItem();
+        jMenuItem3 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -49,6 +69,26 @@ public class MDI_Carreras extends javax.swing.JFrame {
         jMenu1.add(jMenuItem1);
 
         jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Otros");
+
+        jMenuItem2.setText("Ayudas");
+        jMenuItem2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem2ActionPerformed(evt);
+            }
+        });
+        jMenu2.add(jMenuItem2);
+
+        jMenuItem3.setText("Reportes");
+        jMenuItem3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem3ActionPerformed(evt);
+            }
+        });
+        jMenu2.add(jMenuItem3);
+
+        jMenuBar1.add(jMenu2);
 
         setJMenuBar(jMenuBar1);
 
@@ -72,6 +112,34 @@ public class MDI_Carreras extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private Connection connection =null;
+    
+    public void cerrar(){
+        try 
+        {
+            this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+            addWindowListener(new WindowAdapter() 
+            {
+                public void windowClosing(WindowEvent e) 
+                {
+                    confirmarSalida();
+                }
+            });
+            this.setVisible(true);
+        } catch (Exception e) 
+        {
+            e.printStackTrace();
+        }
+    }    
+    public void confirmarSalida() 
+    {
+        int valor=JOptionPane.showConfirmDialog(this,"¿Està seguro de cerrar?", "Advertencia", JOptionPane.YES_NO_OPTION);
+                    if (valor==JOptionPane.YES_OPTION) 
+                    {
+                        JOptionPane.showMessageDialog(null, "Gracias por su visita, hasta pronto", "Gracias", JOptionPane.INFORMATION_MESSAGE);
+                        System.exit(0);
+                    }
+    }
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
         // TODO add your handling code here:
         System.out.println("entre a proceso Carreras");
@@ -82,6 +150,47 @@ public class MDI_Carreras extends javax.swing.JFrame {
         ventana.setLocation((desktopSize.width - FrameSize.width) / 2, (desktopSize.height - FrameSize.             height) / 2);
         ventana.setVisible(true);   
     }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        // TODO add your handling code here:
+       /*           try {
+        // Buscamos el archivo en la raíz del proyecto
+        java.nio.file.Path rutaCompilada = java.nio.file.Path.of("AyudaCarrerasP3.chm");
+        
+        if (java.nio.file.Files.exists(rutaCompilada)) {
+            // "hh.exe" es el visor de Windows para archivos CHM
+            new ProcessBuilder("hh.exe", rutaCompilada.toAbsolutePath().toString()).start();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                "No se encontró el archivo en:\n" + rutaCompilada.toAbsolutePath(), 
+                "Error de Ruta", javax.swing.JOptionPane.WARNING_MESSAGE);
+        }
+    } catch (java.io.IOException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Error al abrir ayuda: " + e.getMessage());
+    }*/
+
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
+
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        // TODO add your handling code here:
+    /*                Map p = new HashMap();
+    JasperReport report;
+    JasperPrint print;
+
+    try {
+    connection = Modelo.Conexion.getConnection();
+    report = JasperCompileManager.compileReport(new File("").getAbsolutePath()
+        + "\\src\\main\\java\\Vista\\ExamenFinalP3\\reporteCarreras.jrxml");
+
+    print = JasperFillManager.fillReport(report, p, connection);
+
+    JasperViewer view = new JasperViewer(print, false);
+
+    view.setTitle("Prueba reporte");
+    view.setVisible(true);
+    } catch (Exception e) {
+    }*/
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -121,7 +230,10 @@ public class MDI_Carreras extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JDesktopPane jDesktopPane1;
     private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
     // End of variables declaration//GEN-END:variables
 }

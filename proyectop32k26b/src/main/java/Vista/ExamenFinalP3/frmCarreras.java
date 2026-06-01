@@ -4,6 +4,22 @@
  */
 package Vista.ExamenFinalP3;
 
+import Controlador.clsSeguridad;
+import Controlador.clsBitacora;
+import Controlador.ExamenFinalP3.clsCarreras;
+import Controlador.clsUsuarioConectado;
+import Modelo.BitacoraDAO;
+import Modelo.Conexion;
+import Modelo.ExamenFinalP3.CarrerasDAO;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+import java.io.File;
+import java.sql.Connection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Angel R
@@ -15,8 +31,77 @@ public class frmCarreras extends javax.swing.JInternalFrame {
      */
     public frmCarreras() {
         initComponents();
+        llenadoDeTablas();
+    }
+    
+        private clsBitacora crearBitacora(String accion) {
+    clsBitacora bitacora = new clsBitacora();
+
+    try {
+        BitacoraDAO dao = new BitacoraDAO();
+
+        // Usuario conectado (este era tu error principal)
+        bitacora.setUsucodigo(1);
+        int usuario = 1; // valor por defecto
+
+        try {
+        usuario = clsUsuarioConectado.getUsuId();
+        } catch (Exception e) {
+    System.out.println("Usuario no definido, usando default");
     }
 
+bitacora.setUsucodigo(usuario);
+
+        // Código de aplicación (puedes dejar fijo si no tienes sistema de apps)
+        bitacora.setAplcodigo(1);
+
+        // Fecha actual
+        bitacora.setBitfecha(dao.fechaActual());
+
+        // IP y nombre del equipo
+        bitacora.setBitip(java.net.InetAddress.getLocalHost().getHostAddress());
+        bitacora.setBitequipo(java.net.InetAddress.getLocalHost().getHostName());
+
+        // Acción
+        bitacora.setBitaccion(accion);
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+
+    return bitacora;
+}
+
+            public void llenadoDeTablas() {
+        DefaultTableModel modelo = new DefaultTableModel();
+    modelo.addColumn("codigo carrera");
+    modelo.addColumn("nombre carrera");
+    modelo.addColumn("codigo facultad");
+    modelo.addColumn("estatus carrera");
+
+    tblCarreras.setModel(modelo);
+
+    CarrerasDAO dao = new CarrerasDAO();
+    clsBitacora bitacora = crearBitacora("Consulta carreras");
+    List<clsCarreras> listaCarreras = dao.obtenerCarreras(bitacora);
+
+    String[] dato = new String[4];
+    for (clsCarreras p : listaCarreras) {
+        dato[0] = p.getCodigo_carrera();
+        dato[1] = p.getNombre_carrera();
+        dato[2] = p.getCodigo_facultad();
+        dato[3] = p.getEstatus_carrera();
+        modelo.addRow(dato);
+    }
+    }
+            
+                public void limpiarTextos()
+    {
+        txtCodigo.setText("");
+        txtNombre.setText("");
+        txtCodigoFac.setText("");
+        txtEstado.setText(""); 
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -26,21 +111,280 @@ public class frmCarreras extends javax.swing.JInternalFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblCarreras = new javax.swing.JTable();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        txtCodigo = new javax.swing.JTextField();
+        txtNombre = new javax.swing.JTextField();
+        txtCodigoFac = new javax.swing.JTextField();
+        txtEstado = new javax.swing.JTextField();
+        btnRegistrar = new javax.swing.JButton();
+        btnModificar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        txtBuscar = new javax.swing.JTextField();
+        btnBuscar = new javax.swing.JButton();
+
+        setClosable(true);
+
+        tblCarreras.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "codigo carrera", "nombre carrera", "codigo facultad", "estatus carrera"
+            }
+        ));
+        jScrollPane1.setViewportView(tblCarreras);
+
+        jLabel1.setText("Codigo Carrera:");
+
+        jLabel2.setText("Nombre Carrera:");
+
+        jLabel3.setText("Codigo Facultad:");
+
+        jLabel4.setText("Estatus Carrera:");
+
+        btnRegistrar.setText("Registrar");
+        btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarActionPerformed(evt);
+            }
+        });
+
+        btnModificar.setText("Modificar");
+        btnModificar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarActionPerformed(evt);
+            }
+        });
+
+        btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
+
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
+
+        jLabel5.setText("Codigo a buscar:");
+
+        btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 394, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(btnRegistrar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnModificar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnEliminar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnLimpiar))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 711, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel1))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(29, 29, 29)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel4))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtCodigoFac)
+                            .addComponent(txtEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(33, 33, 33)
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnBuscar)))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 274, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel3)
+                    .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtCodigoFac, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5)
+                    .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel4)
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBuscar))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnRegistrar)
+                    .addComponent(btnModificar)
+                    .addComponent(btnEliminar)
+                    .addComponent(btnLimpiar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        // TODO add your handling code here:
+        if(txtCodigo.getText().isEmpty()){
+        JOptionPane.showMessageDialog(null, "Ingrese un código");
+        return;
+    }
+
+    clsCarreras carreras = new clsCarreras();
+    carreras.setCodigo_carrera(txtCodigo.getText());
+
+    CarrerasDAO dao = new CarrerasDAO();
+    clsBitacora bitacora = crearBitacora("Eliminar carrera");
+dao.eliminarCarrera(carreras, bitacora);
+
+    JOptionPane.showMessageDialog(null, "Carrera eliminada");
+
+    llenadoDeTablas();
+    limpiarTextos();
+    
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        // TODO add your handling code here:
+        if(txtNombre.getText().isEmpty() || txtEstado.getText().isEmpty()){
+    JOptionPane.showMessageDialog(null, "Complete los campos");
+    return;
+    } 
+    
+    clsCarreras carreras = new clsCarreras();
+    carreras.setCodigo_carrera(txtCodigo.getText());
+    carreras.setNombre_carrera(txtNombre.getText());
+    carreras.setCodigo_facultad(txtCodigoFac.getText());
+    carreras.setEstatus_carrera(txtEstado.getText());
+
+    CarrerasDAO dao = new CarrerasDAO();
+    clsBitacora bitacora = crearBitacora("Insertar carrera");
+    dao.insertarCarrera(carreras, bitacora);
+
+    JOptionPane.showMessageDialog(null, "Carrera registrada");
+    
+    
+
+    llenadoDeTablas();
+    limpiarTextos();
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        // TODO add your handling code here:
+        CarrerasDAO dao = new CarrerasDAO();
+    if(txtBuscar.getText().isEmpty()){
+    JOptionPane.showMessageDialog(null, "Ingrese un ID");
+    return;
+}
+    int id = Integer.parseInt(txtBuscar.getText());
+
+    clsBitacora bitacora = crearBitacora("Buscar carrera");
+clsCarreras carreras = dao.obtenerCarreraPorId(id, bitacora);
+
+    if(carreras != null){
+        txtCodigo.setText(carreras.getCodigo_carrera());
+        txtNombre.setText(carreras.getNombre_carrera());
+        txtCodigoFac.setText(carreras.getCodigo_facultad());
+        txtEstado.setText(carreras.getEstatus_carrera());
+    }else{
+        JOptionPane.showMessageDialog(null, "Carrera no encontrada");
+    }
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+        // TODO add your handling code here:
+        if(txtCodigo.getText().isEmpty()){
+    JOptionPane.showMessageDialog(null, "Seleccione un registro");
+    return;
+    }
+    
+
+
+    clsCarreras carreras = new clsCarreras();
+     carreras.setCodigo_carrera(txtCodigo.getText());
+    carreras.setNombre_carrera(txtNombre.getText());
+    carreras.setCodigo_facultad(txtCodigoFac.getText());
+    carreras.setEstatus_carrera(txtEstado.getText());
+
+    CarrerasDAO dao = new CarrerasDAO();
+    clsBitacora bitacora = crearBitacora("Modificar carrera");
+dao.actualizarCarrera(carreras, bitacora);
+
+    JOptionPane.showMessageDialog(null, "Carrera modificada");
+
+    llenadoDeTablas();
+    limpiarTextos();
+    }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        // TODO add your handling code here:
+        limpiarTextos();
+        habilitarBotones();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+    public void habilitarBotones()
+    {
+        btnRegistrar.setEnabled(true);
+        btnModificar.setEnabled(true);
+        btnEliminar.setEnabled(true);
+    }
+    public void desHabilitarBotones()
+    {
+        btnRegistrar.setEnabled(false);
+        btnModificar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable tblCarreras;
+    private javax.swing.JTextField txtBuscar;
+    private javax.swing.JTextField txtCodigo;
+    private javax.swing.JTextField txtCodigoFac;
+    private javax.swing.JTextField txtEstado;
+    private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
 }
