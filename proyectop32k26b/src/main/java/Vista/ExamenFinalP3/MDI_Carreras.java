@@ -153,7 +153,7 @@ public class MDI_Carreras extends javax.swing.JFrame {
 
     private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
         // TODO add your handling code here:
-       /*           try {
+                  try {
         // Buscamos el archivo en la raíz del proyecto
         java.nio.file.Path rutaCompilada = java.nio.file.Path.of("AyudaCarrerasP3.chm");
         
@@ -167,7 +167,7 @@ public class MDI_Carreras extends javax.swing.JFrame {
         }
     } catch (java.io.IOException e) {
         javax.swing.JOptionPane.showMessageDialog(this, "Error al abrir ayuda: " + e.getMessage());
-    }*/
+    }
 
     }//GEN-LAST:event_jMenuItem2ActionPerformed
 
