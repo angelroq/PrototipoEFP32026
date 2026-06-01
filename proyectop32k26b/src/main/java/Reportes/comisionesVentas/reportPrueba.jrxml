@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="47d546f4-e0c7-4319-a96b-d5de32679f3e">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT * FROM `comisionesvendedores`]]>
+	</queryString>
+	<field name="Comid" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Venid" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Commontoventas" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Commeta" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Commarca" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Comventasadicionales" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Comcomision" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Cppcodigo" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" uuid="6de59ccf-38fd-464a-a363-5279932f59f0"/>
+				<text><![CDATA[Comid]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="198" y="2" width="100" height="20" uuid="bf202753-1106-48cc-92e3-fffedb0c03e0"/>
+				<text><![CDATA[Venid]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="364" y="2" width="100" height="20" uuid="a0432ce3-b92f-4eed-9303-ec98f3fd2a14"/>
+				<text><![CDATA[Commontoventas]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="36" width="100" height="20" uuid="0cf7465c-47a8-4f3c-8cfd-68a97e97f8c0"/>
+				<textFieldExpression><![CDATA[$F{Comid}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="198" y="57" width="100" height="20" uuid="7171b1bb-d529-4e2e-a0ce-b10a1e9e469b"/>
+				<textFieldExpression><![CDATA[$F{Venid}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="364" y="64" width="100" height="20" uuid="21c61a6c-0480-4b05-9275-7f976683ee05"/>
+				<textFieldExpression><![CDATA[$F{Commontoventas}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
