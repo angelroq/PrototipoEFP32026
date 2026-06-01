@@ -173,7 +173,7 @@ public class MDI_Carreras extends javax.swing.JFrame {
 
     private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
         // TODO add your handling code here:
-    /*                Map p = new HashMap();
+                   Map p = new HashMap();
     JasperReport report;
     JasperPrint print;
 
@@ -189,7 +189,7 @@ public class MDI_Carreras extends javax.swing.JFrame {
     view.setTitle("Prueba reporte");
     view.setVisible(true);
     } catch (Exception e) {
-    }*/
+    }
     }//GEN-LAST:event_jMenuItem3ActionPerformed
 
     /**
